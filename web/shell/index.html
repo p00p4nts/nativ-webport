@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Nativ for the web</title>
+<style>
+  :root { color-scheme: dark; --fg: #e8eef2; --dim: #8fa3ad; --accent: #39c5bb; --bad: #ff6b6b; --panel: #151c21; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  canvas { width: 100%; height: 100%; object-fit: contain; display: block; touch-action: none; outline: none; }
+  .screen { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.92); }
+  .screen.on { display: flex; }
+  .card { width: min(560px, 92vw); background: var(--panel); border: 1px solid #26323a; border-radius: 12px; padding: 24px 28px; }
+  h1 { font-size: 20px; margin: 0 0 8px; } p { margin: 8px 0; color: var(--dim); } code { color: var(--fg); }
+  button { font: inherit; color: #001b19; background: var(--accent); border: 0; border-radius: 8px; padding: 9px 16px; margin: 10px 8px 0 0; cursor: pointer; }
+  button.alt { background: #2a363e; color: var(--fg); }
+  button:disabled { opacity: .5; cursor: default; }
+  .bar { height: 8px; background: #26323a; border-radius: 4px; overflow: hidden; margin: 14px 0 6px; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .15s; }
+  #err-text { white-space: pre-wrap; color: var(--bad); font: 13px/1.45 ui-monospace, monospace; max-height: 40vh; overflow: auto; }
+  #hud { position: fixed; right: 10px; bottom: 10px; display: none; gap: 6px; opacity: .25; transition: opacity .2s; }
+  #hud:hover { opacity: 1; } #hud.on { display: flex; } #hud button { margin: 0; padding: 6px 10px; font-size: 13px; }
+  #sound-hint { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); background: var(--panel); border: 1px solid #26323a;
+                border-radius: 8px; padding: 6px 14px; color: var(--dim); display: none; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="screen" width="960" height="544" tabindex="0"></canvas></div>
+
+<div class="screen" id="import">
+  <div class="card">
+    <h1>Your game files</h1>
+    <p>This page runs a recompilation of a PS Vita game you own. It has no game data of its own. Choose your dumped
+       <code>app0</code> folder (the one with <code>eboot.bin</code> and <code>rom/</code>). It is copied into this
+       browser's private storage once and never leaves your computer.</p>
+    <button id="pick">Choose app0 folder…</button>
+    <button id="dev-import" class="alt" hidden>Import from this server (development)</button>
+    <div id="import-progress" hidden>
+      <div class="bar"><div id="import-bar"></div></div>
+      <p id="import-text"></p>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="loading">
+  <div class="card">
+    <h1 id="load-title">Loading</h1>
+    <div class="bar"><div id="load-bar"></div></div>
+    <p id="load-text"></p>
+  </div>
+</div>
+
+<div class="screen" id="error">
+  <div class="card">
+    <h1>Something went wrong</h1>
+    <div id="err-text"></div>
+    <button id="reload">Reload</button>
+    <button id="reimport" class="alt">Import the game files again</button>
+  </div>
+</div>
+
+<div id="sound-hint">Click or press a key to turn the sound on</div>
+<div id="hud"><button id="fs">Fullscreen (F11)</button><button id="keys" class="alt">Controls</button></div>
+<script src="main.js"></script>
+</body>
+</html>

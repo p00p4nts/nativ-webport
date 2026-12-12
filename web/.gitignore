@@ -1,0 +1,47 @@
+# Nothing derived from the game may ever be committed: no generated C, no images, no .wasm built from them,
+# no game data, no keys. Each user builds from their own copy (as Project Nativ does).
+*.img
+*.elf
+*.suprx
+*.bin
+*.rif
+*.psarc
+*.farc
+*.ogg
+*.avc
+*.mp4
+game*.c
+game*.h
+mod_*.c
+mod_*.h
+*.o
+*.wasm
+build/
+out/
+dump/
+app0/
+savedata*/
+
+# toolchain and local state
+emsdk/
+node_modules/
+*.log
+spike/**/*.js
+spike/**/*.html
+spike/obj/
+
+# local run state (run/fs/app0 is a link to the user's game files)
+run/fs/
+run/prof/
+run/*.out
+run/gaps.json
+run/settings.ini
+gaps.json
+missed_functions.txt
+__pycache__/
+*.cpuprofile
+*.ppm
+*.png
+spike/rtcheck/
+spike/link/*.o
+spike/limits/*.wasm
