@@ -1,4 +1,3 @@
-<p align="center"><img src="assets/brand/banner.svg" alt="Project Nativ" width="720"></p>
 
 # Nativ Web Port
 
