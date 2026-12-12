@@ -1,5 +1,29 @@
 <p align="center"><img src="assets/brand/banner.svg" alt="Project Nativ: your PS Vita games, rebuilt natively" width="720"></p>
 
+# Nativ Web Port
+
+**This fork adds a port of Project Nativ to the web browser.** A PS Vita game that Project Nativ has recompiled
+from your own copy runs in **Google Chrome**, on a PC or a Chromebook. It's compiled to WebAssembly: no emulator,
+no download of game data, and nothing reimplemented in JavaScript.
+
+➡️ **Everything for the browser is in [`web/`](web/)**: how to build it, how to run it, and how it works. Start
+with [`web/README.md`](web/README.md).
+
+| Feature | State |
+|---|---|
+| Boots the real game in Chrome, from the browser's private storage | ✅ |
+| Sound | ✅ |
+| Picture | ✅ correct, but slow (~6 fps, software renderer) |
+| Keyboard, gamepad, touch | written, not yet tested |
+| WebGPU renderer (full speed, Chromebooks) | ⏳ in progress |
+
+First target: *Hatsune Miku: Project DIVA f* (PCSE00326). Like Project Nativ, the web port ships **no game data
+and no game-derived code**: you build it from your own dumped copy.
+
+The rest of this file is Project Nativ's own README, unchanged.
+
+---
+
 # Project Nativ
 
 Project Nativ turns PS Vita games into native programs for macOS, Linux and Windows. You bring your own copy of a
